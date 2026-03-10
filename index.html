@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>双人贪吃蛇</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>贪吃蛇</h1>
+
+      <section class="panel">
+        <label for="mode">模式</label>
+        <select id="mode">
+          <option value="single">单人</option>
+          <option value="duo">双人同屏</option>
+        </select>
+
+        <label for="speed">速度</label>
+        <input id="speed" type="range" min="50" max="500" step="10" value="250" />
+        <span id="speedText" class="speed-text">250 ms/步</span>
+
+        <button id="startBtn" type="button">开始/重开</button>
+      </section>
+
+      <section class="arena">
+        <aside class="score-card p1">
+          <p class="score-title">P1</p>
+          <p id="p1Score" class="score-value">0</p>
+          <p id="p1Speed" class="speed-badge">速度 x1.00</p>
+        </aside>
+
+        <canvas id="board" width="960" height="540" aria-label="snake game"></canvas>
+
+        <aside class="score-card p2">
+          <p class="score-title">P2</p>
+          <p id="p2Score" class="score-value">0</p>
+          <p id="p2Speed" class="speed-badge">速度 x1.00</p>
+        </aside>
+      </section>
+
+      <section class="tips">
+        <p>P1: 方向键 ↑ ↓ ← →</p>
+        <p>P2: W A S D</p>
+        <p>空格键可暂停/继续</p>
+      </section>
+
+      <p id="status" class="status">点击“开始/重开”开始游戏</p>
+    </main>
+
+    <canvas id="fxLayer" class="fx-layer" aria-hidden="true"></canvas>
+    <script src="./game.js"></script>
+  </body>
+</html>
